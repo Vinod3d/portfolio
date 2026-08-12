@@ -144,7 +144,7 @@ export default function Index() {
 
         <div
           data-hero-inner
-          className="relative mx-auto max-w-[86rem] px-6 pt-24 pb-20 md:px-10 md:pt-32 md:pb-24"
+          className="relative mx-auto max-w-[86rem] px-6 pt-24 pb-20 md:px-10 md:pt-20 md:pb-24"
         >
           <div className="relative min-h-[500px] lg:min-h-[560px] flex items-center">
             <div className="relative z-10 w-full lg:w-[58%] flex flex-col items-start text-left">

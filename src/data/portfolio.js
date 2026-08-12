@@ -94,6 +94,12 @@ export const notes = [
     readingTime: "6 min",
     excerpt:
       "Prompt engineering without measurement is decoration. A crude eval you actually run beats an elegant one you plan to build.",
+    paragraphs: [
+      "We've all been there: you spend three hours tweaking system prompts, switching from 'You are a helpful assistant' to 'Explain this step-by-step like a senior engineer.' It works for the test case you're looking at, but silently breaks three other edge cases. Without an automated evaluation runner, you are flying blind.",
+      "Before you write a single prompt or query a model, write down five concrete test inputs and their expected outputs. These don't need to be complex. A simple assertion that checks if the output contains a valid JSON, or if the tone is professional, is enough to get started. You can scale this up to LLM-as-a-judge as you progress, but start simple.",
+      "Once you have these test cases, wrap them in a simple test script. Run it on every prompt adjustment. By establishing this baseline early, you avoid the trap of 'prompt tuning fatigue' and replace guess-work with real engineering measurements.",
+      "In the long run, prompt engineering is software engineering. If you wouldn't ship code without unit tests, you shouldn't ship prompts without evaluations."
+    ]
   },
   {
     slug: "boring-infrastructure",
@@ -102,6 +108,12 @@ export const notes = [
     readingTime: "4 min",
     excerpt:
       "Most systems I inherit are not slow because of the database. They are slow because nobody could hold them in their head.",
+    paragraphs: [
+      "Modern web development pushes us to adopt complex microservices, serverless functions, and distributed caches from day one. But most systems aren't slow because the database is overloaded. They are slow because of network hops, distributed transactions, and overhead that developers can't hold in their head.",
+      "A single, monolithic Postgres database and a well-optimized backend service can scale to millions of requests per day. Keep your architecture simple. Focus on database indexing, query optimization, and memory caching before splitting your service into multiple pieces. Boring infrastructure lets you debug issues faster and write simpler code.",
+      "When you build with boring blocks, you spend less time babysitting the server and more time writing features. Choose tech that has stood the test of time, has great documentation, and is well-understood by your team. Your future self will thank you when you don't have to debug a distributed race condition at 3 AM.",
+      "Scalability is not about how complex your system is—it is about how predictable it is."
+    ]
   },
   {
     slug: "agents-need-budgets",
@@ -110,6 +122,12 @@ export const notes = [
     readingTime: "8 min",
     excerpt:
       "The interesting constraint in agent design isn't what the model can do. It's what happens on the fourth wrong turn.",
+    paragraphs: [
+      "AI agents are often sold as autonomous entities that can solve any task. But autonomy without constraints leads to runaway loops, expensive token bills, and unpredictable failures. Instead of trying to write the perfect system prompt that tells the model not to loop, enforce strict budgets in code.",
+      "Every agent run should have a hard ceiling: maximum token usage, maximum API call depth, and a strict wall-clock timeout. If the agent hits any of these limits, the runtime should immediately terminate the run and notify a human operator. Budget enforcement is a software constraint, not a prompt instruction.",
+      "By treating LLM interactions as resource-constrained tasks, you make your agent predictable and safe for production environments. Autonomy is a feature, but control is a requirement.",
+      "Enforcing strict budgets also opens up possibilities for automated retries with backoffs or switching to cheaper models as resources deplete, optimizing both speed and operating cost."
+    ]
   },
   {
     slug: "reading-a-codebase",
@@ -118,7 +136,13 @@ export const notes = [
     readingTime: "5 min",
     excerpt:
       "Start at the boundaries: migrations, routes, deploy config. The middle of an application is fiction until you know its edges.",
-  },
+    paragraphs: [
+      "Stepping into a legacy codebase with thousands of files can be overwhelming. Reading file-by-file from the first folder is a recipe for confusion. Instead, start at the boundaries: migrations, routes, package files, and deployment configurations.",
+      "Database migrations show you how data is structured and related over time. API routes tell you what endpoints are exposed and how requests flow. Configuration and dependency files show you the libraries and external systems the application relies on.",
+      "Once you understand the boundaries, trace a single user flow—from the route handler down to the database query and back. This gives you a mental map of the system's design patterns and makes it much easier to locate code when you need to make changes.",
+      "Remember, codebases are written by humans solving specific problems. Try to understand their intent by inspecting git history and checking out the files that change most frequently."
+    ]
+  }
 ];
 
 export const experience = [

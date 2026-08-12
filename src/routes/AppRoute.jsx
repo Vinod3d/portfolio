@@ -7,6 +7,7 @@ import Contact from "../pages/Contact";
 import Notes from "../pages/Notes";
 import Work from "../pages/Work";
 import ProjectDetail from "../pages/work.$slug";
+import NoteDetail from "../pages/notes.$slug";
 import Index from "../pages";
 import MainLayout from "../layout/MainLayout";
 import { CustomCursor, ScrollProgress } from "../components/motion/cursor";
@@ -32,6 +33,10 @@ const AppRoute = () => {
         {
           path: "notes",
           element: <Notes />,
+        },
+        {
+          path: "notes/:slug",
+          element: <NoteDetail />,
         },
         {
           path: "work",
