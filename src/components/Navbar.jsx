@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router";
 import { useState } from "react";
 
 const nav = [
-  { to: "/", label: "Index" },
+  { to: "/", label: "Home" },
   { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/notes", label: "Notes" },
@@ -22,7 +22,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {nav.slice(1).map((item) => {
+          {nav.map((item) => {
             const isActive = location.pathname === item.to || (item.to === "/work" && location.pathname.startsWith("/work"));
             return (
               <Link
