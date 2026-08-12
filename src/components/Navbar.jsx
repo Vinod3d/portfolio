@@ -14,10 +14,10 @@ export function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[86rem] items-center justify-between px-6 md:px-10">
-        <Link to="/" className="display flex items-baseline gap-2 text-sm font-medium">
-          <span className="h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-primary" />
+        <Link to="/" className="display flex items-center gap-2 text-sm font-medium text-foreground tracking-tight">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary inline-block" />
           Vinod Chandra
         </Link>
 

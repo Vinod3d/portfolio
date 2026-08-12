@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useEffect, useRef } from "react";
 
 import texture from "../assets/texture-ember.jpg";
+import heroImg from "../assets/hero.png";
 import { capabilities, notes, projects } from "../data/portfolio";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import {
@@ -15,6 +16,23 @@ import {
   Tilt,
 } from "../components/motion/primitives";
 import { HeroOrbs } from "../components/motion/hero-shapes";
+
+import {
+  FaReact,
+  FaNodeJs,
+  FaPython,
+  FaCode,
+  FaDatabase,
+  FaBrain,
+  FaDesktop,
+} from "react-icons/fa";
+import {
+  SiTypescript,
+  SiFastapi,
+  SiPostgresql,
+  SiCloudflare,
+} from "react-icons/si";
+import { TbBrandOpenai } from "react-icons/tb";
 
 export default function Index() {
   const heroRef = useRef(null);
@@ -33,13 +51,22 @@ export default function Index() {
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
         .from("[data-hero-eyebrow]", { y: 20, opacity: 0, duration: 0.9 })
-        .from("[data-hero-body] > *", { y: 30, opacity: 0, duration: 1, stagger: 0.12 }, 0.35);
+        .from(
+          "[data-hero-body] > *",
+          { y: 30, opacity: 0, duration: 1, stagger: 0.12 },
+          0.35,
+        );
 
       gsap.to("[data-hero-inner]", {
         yPercent: 16,
         opacity: 0.15,
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
       });
     }, el);
     return () => ctx.revert();
@@ -61,8 +88,10 @@ export default function Index() {
         });
         const inner = row.querySelector("[data-row-inner]");
         if (!inner) return;
-        const enter = () => gsap.to(inner, { x: 18, duration: 0.6, ease: "expo.out" });
-        const leave = () => gsap.to(inner, { x: 0, duration: 0.6, ease: "expo.out" });
+        const enter = () =>
+          gsap.to(inner, { x: 18, duration: 0.6, ease: "expo.out" });
+        const leave = () =>
+          gsap.to(inner, { x: 0, duration: 0.6, ease: "expo.out" });
         row.addEventListener("pointerenter", enter);
         row.addEventListener("pointerleave", leave);
       });
@@ -89,8 +118,12 @@ export default function Index() {
 
   return (
     <>
-      <section ref={heroRef} className="grain relative overflow-hidden border-b border-border">
-        <Parallax speed={0.14} scale className="pointer-events-none absolute inset-0">
+      <section ref={heroRef} className="grain relative overflow-hidden">
+        <Parallax
+          speed={0.14}
+          scale
+          className="pointer-events-none absolute inset-0"
+        >
           <img
             src={texture}
             alt=""
@@ -102,149 +135,356 @@ export default function Index() {
         </Parallax>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/40" />
         <HeroOrbs />
+        <img
+          src={heroImg}
+          alt=""
+          aria-hidden="true"
+          className="absolute right-0 top-0 bottom-0 w-full lg:w-1/2 h-full object-contain object-right pointer-events-none select-none z-0 opacity-25 lg:opacity-85 mix-blend-screen"
+        />
 
         <div
           data-hero-inner
-          className="relative mx-auto max-w-[86rem] px-6 pt-24 pb-20 md:px-10 md:pt-36 md:pb-28"
+          className="relative mx-auto max-w-[86rem] px-6 pt-24 pb-20 md:px-10 md:pt-32 md:pb-24"
         >
-          <p data-hero-eyebrow className="label-mono">
-            Full-stack developer · AI engineer · est. 2019
-          </p>
-          <h1 className="display mt-8 max-w-5xl text-[13vw] leading-[0.86] font-medium sm:text-[9vw] lg:text-[7.5rem]">
-            <SplitText as="span" className="block" text="I build systems" charDuration={1.3} />
-            <span className="block">
-              <SplitText as="span" text="that stay " delay={0.12} />
-              <SplitText as="span" className="ember-text" text="honest" delay={0.24} />
-            </span>
-            <SplitText as="span" className="block" text="under load." delay={0.34} />
-          </h1>
+          <div className="relative min-h-[500px] lg:min-h-[560px] flex items-center">
+            <div className="relative z-10 w-full lg:w-[58%] flex flex-col items-start text-left">
+              <p
+                data-hero-eyebrow
+                className="label-mono text-primary font-bold tracking-[0.25em] text-[10px] md:text-xs"
+              >
+                FULL-STACK DEVELOPER • AI ENGINEER • EST. 2019
+              </p>
+              <h1 className="display mt-6 max-w-2xl text-[10vw] leading-[0.9] font-medium sm:text-[7vw] lg:text-[4.6rem] xl:text-[5.2rem] tracking-tight">
+                <SplitText
+                  as="span"
+                  className="block"
+                  text="I build systems"
+                  charDuration={1.3}
+                />
+                <span className="block">
+                  <SplitText as="span" text="that stay " delay={0.12} />
+                  <SplitText
+                    as="span"
+                    className="ember-text"
+                    text="honest"
+                    delay={0.24}
+                  />
+                </span>
+                <SplitText
+                  as="span"
+                  className="block"
+                  text="under load."
+                  delay={0.34}
+                />
+              </h1>
 
-          <div data-hero-body className="mt-14 grid gap-10 border-t border-border pt-10 md:grid-cols-12">
-            <p className="text-lg leading-relaxed text-muted-foreground md:col-span-6 md:col-start-6 lg:text-xl">
-              Seven years shipping production software — ledgers, event pipelines, retrieval
-              layers, agent runtimes. I care about the part after the demo: the evals, the
-              traces, the invoice at the end of the month.
-            </p>
-            <div className="flex items-start gap-8 md:col-span-3">
-              <Magnetic strength={0.3}>
-                <Link
-                  to="/work"
-                  data-cursor="View work"
-                  className="display border-b border-primary pb-1 text-sm text-foreground"
-                >
-                  Selected work →
-                </Link>
-              </Magnetic>
-              <Magnetic strength={0.3}>
-                <Link
-                  to="/contact"
-                  data-cursor="Say hello"
-                  className="link-underline display pb-1 text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Work with me
-                </Link>
-              </Magnetic>
+              <div
+                data-hero-body
+                className="mt-8 border-t border-border/40 pt-8 w-full"
+              >
+                <p className="text-base leading-relaxed text-muted-foreground lg:text-lg max-w-xl">
+                  Seven years shipping production software — ledgers, event
+                  pipelines, retrieval layers, agent runtimes. I care about the
+                  part after the demo: the evals, the traces, the invoice at the
+                  end of the month.
+                </p>
+                <div className="mt-8 flex items-center gap-8">
+                  <Magnetic strength={0.2}>
+                    <Link
+                      to="/work"
+                      data-cursor="View work"
+                      className="border border-primary/40 hover:border-primary text-foreground font-medium text-xs md:text-sm rounded-md px-5 py-2.5 bg-neutral-950/40 hover:bg-neutral-900 transition-all flex items-center gap-2"
+                    >
+                      Selected work →
+                    </Link>
+                  </Magnetic>
+                  <Magnetic strength={0.2}>
+                    <Link
+                      to="/contact"
+                      data-cursor="Say hello"
+                      className="text-xs md:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
+                    >
+                      Work with me{" "}
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary inline-block" />
+                    </Link>
+                  </Magnetic>
+                </div>
+
+                {/* TRUSTED BY */}
+                <div className="mt-12 w-full">
+                  <p className="label-mono text-[10px] text-muted-foreground/60 tracking-wider">
+                    Trusted by
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-6 md:gap-8 items-center text-muted-foreground/45 text-2xl">
+                    <FaReact
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="React"
+                    />
+                    <FaNodeJs
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="Node.js"
+                    />
+                    <FaPython
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="Python"
+                    />
+                    <SiTypescript
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer text-xl"
+                      title="TypeScript"
+                    />
+                    <SiFastapi
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="FastAPI"
+                    />
+                    <SiPostgresql
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="PostgreSQL"
+                    />
+                    <TbBrandOpenai
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="OpenAI"
+                    />
+                    <SiCloudflare
+                      className="hover:text-primary transition-colors duration-300 cursor-pointer"
+                      title="Cloudflare"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="overflow-hidden border-b border-border bg-surface py-8">
+      {/* MARQUEE DIVIDER */}
+      <div className="overflow-hidden border-y border-primary/30 bg-[#0c0c0c] py-5">
         <Marquee
           items={[
-            "Full-Stack Developer",
-            "React",
-            "TypeScript",
             "Node.js",
             "Python",
             "AI & GenAI",
             "FastAPI",
             "Three.js",
-            "PostgreSQL",
-            "Cloud & DevOps",
+            "Postgres",
+            "TypeScript",
+            "Docker",
           ]}
-          className="text-muted-foreground"
+          className="text-muted-foreground/80 font-medium"
         />
       </div>
 
+      {/* SELECTED WORK SECTION */}
       <section className="mx-auto max-w-[86rem] px-6 py-20 md:px-10 md:py-28">
-        <Reveal stagger className="flex items-baseline justify-between">
-          <h2 className="display text-3xl md:text-4xl">Selected work</h2>
-          <span className="label-mono">
-            <Counter value={4} suffix=" projects" />
+        <Reveal
+          stagger
+          className="flex items-baseline justify-between border-b border-border/40 pb-4 mb-8"
+        >
+          <h2 className="display text-3xl md:text-4xl font-bold tracking-tight">
+            Selected work
+          </h2>
+          <span className="label-mono text-xs text-muted-foreground/60">
+            <Counter value={4} suffix=" PROJECTS" />
           </span>
         </Reveal>
 
-        <ul ref={listRef} className="mt-12">
+        <ul ref={listRef} className="mt-8 space-y-px bg-border/20">
           {projects.map((p, i) => (
-            <li key={p.slug} data-row className="border-t border-border last:border-b">
+            <li
+              key={p.slug}
+              data-row
+              className="border-b border-border/40 last:border-b-0"
+            >
               <Link
                 to={`/work/${p.slug}`}
                 data-cursor="Open case study"
-                className="group grid gap-4 py-8 md:grid-cols-12 md:items-baseline md:gap-6"
+                className="group flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between md:gap-6 hover:bg-white/[0.01] px-2 transition-colors rounded-lg"
               >
-                <span className="label-mono md:col-span-1">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3
-                  data-row-inner
-                  className="display text-3xl transition-colors group-hover:text-primary md:col-span-4 md:text-4xl"
-                >
-                  {p.title}
-                </h3>
-                <p className="text-muted-foreground md:col-span-5">{p.summary}</p>
-                <span className="label-mono md:col-span-2 md:text-right">{p.year}</span>
+                {/* Left side: Index, Thumbnail, Text */}
+                <div className="flex items-center gap-6 flex-1 min-w-0">
+                  <span className="label-mono text-primary text-sm font-semibold shrink-0">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  {p.image && (
+                    <div className="w-24 h-16 md:w-32 md:h-20 rounded-lg overflow-hidden border border-border/30 bg-neutral-900 shrink-0 transition-transform duration-500 group-hover:scale-105">
+                      <img
+                        src={p.image}
+                        alt={p.title}
+                        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+                      />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <h3
+                      data-row-inner
+                      className="display text-xl md:text-2xl font-bold transition-colors group-hover:text-primary text-foreground"
+                    >
+                      {p.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1 max-w-lg leading-relaxed line-clamp-2 md:line-clamp-none">
+                      {p.summary}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right side: Tech tags, Year & Arrow */}
+                <div className="flex flex-wrap items-center gap-6 shrink-0 md:justify-end">
+                  <div className="flex flex-wrap gap-2 md:justify-end max-w-xs md:max-w-md">
+                    {p.stack.map((tag) => (
+                      <span
+                        key={tag}
+                        className="bg-neutral-900 border border-neutral-800/60 text-[11px] text-muted-foreground px-2.5 py-0.5 rounded-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-4 text-sm font-medium pl-2">
+                    <span className="label-mono text-muted-foreground/60">
+                      {p.year}
+                    </span>
+                    <span className="text-primary text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                      ↗
+                    </span>
+                  </div>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="border-y border-border bg-surface">
-        <div
-          ref={capsRef}
-          className="mx-auto grid max-w-[86rem] gap-10 px-6 py-20 md:grid-cols-4 md:px-10"
-        >
-          {capabilities.map((c) => (
-            <div key={c.label} data-cap>
-              <p className="label-mono">{c.label}</p>
-              <ul className="mt-4 space-y-1.5">
-                {c.items.map((item) => (
-                  <li key={item} className="text-lg">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      {/* CAPABILITIES SECTION */}
+      <section className="mx-auto max-w-[86rem] px-6 py-12 md:px-10">
+        <div className="relative border border-border bg-[#0f0f0f] rounded-xl p-8 md:p-12 overflow-hidden shadow-2xl">
+          {/* Decorative Dot Grids */}
+          <div
+            className="absolute top-0 left-0 w-40 h-40 opacity-[0.06] pointer-events-none"
+            style={{
+              backgroundImage:
+                "radial-gradient(var(--color-primary) 1.5px, transparent 1.5px)",
+              backgroundSize: "10px 10px",
+            }}
+          />
+          <div
+            className="absolute bottom-0 right-0 w-40 h-40 opacity-[0.06] pointer-events-none"
+            style={{
+              backgroundImage:
+                "radial-gradient(var(--color-primary) 1.5px, transparent 1.5px)",
+              backgroundSize: "10px 10px",
+            }}
+          />
+
+          <div
+            ref={capsRef}
+            className="relative z-10 grid gap-12 sm:grid-cols-2 md:grid-cols-4"
+          >
+            {capabilities.map((c) => {
+              // Icon mapping
+              let Icon = FaCode;
+              if (c.label === "Systems") Icon = FaDatabase;
+              else if (c.label === "AI") Icon = FaBrain;
+              else if (c.label === "Frontend") Icon = FaDesktop;
+
+              return (
+                <div
+                  key={c.label}
+                  data-cap
+                  className="flex flex-col items-start group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-primary/20">
+                    <Icon className="text-primary text-lg" />
+                  </div>
+                  <p className="label-mono text-xs text-primary/80 font-bold tracking-wider mb-4">
+                    {c.label}
+                  </p>
+                  <ul className="space-y-2.5 w-full">
+                    {c.items.map((item) => (
+                      <li
+                        key={item}
+                        className="text-base text-foreground/80 hover:text-foreground transition-colors duration-200"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
+      {/* RECENT NOTES SECTION */}
       <section className="mx-auto max-w-[86rem] px-6 py-20 md:px-10 md:py-28">
-        <Reveal stagger className="flex items-baseline justify-between">
-          <h2 className="display text-3xl md:text-4xl">Recent notes</h2>
+        <Reveal
+          stagger
+          className="flex items-baseline justify-between border-b border-border/40 pb-4 mb-10"
+        >
+          <h2 className="display text-3xl md:text-4xl font-bold tracking-tight">
+            Recent notes
+          </h2>
           <Link
             to="/notes"
             data-cursor="All notes"
-            className="link-underline text-sm text-muted-foreground hover:text-foreground"
+            className="link-underline text-sm text-muted-foreground hover:text-foreground flex items-center gap-1.5"
           >
-            All notes
+            All notes <span className="text-primary">→</span>
           </Link>
         </Reveal>
-        <ul className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2">
-          {notes.slice(0, 2).map((n) => (
-            <li key={n.slug} className="bg-background">
-              <ScrubIn>
-                <Tilt className="h-full p-8">
-                  <p className="label-mono">
-                    {n.date} · {n.readingTime}
-                  </p>
-                  <h3 className="display mt-4 text-2xl">{n.title}</h3>
-                  <p className="mt-3 text-muted-foreground">{n.excerpt}</p>
-                </Tilt>
-              </ScrubIn>
-            </li>
-          ))}
+
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {notes.slice(0, 2).map((n, idx) => {
+            const glowClass =
+              idx === 0
+                ? "from-primary to-orange-600"
+                : "from-purple-500 to-indigo-600";
+
+            return (
+              <li
+                key={n.slug}
+                className="group relative bg-[#0f0f0f] border border-border/30 rounded-xl overflow-hidden shadow-lg hover:border-border/60 transition-all duration-300"
+              >
+                {/* Left accent border glow */}
+                <div
+                  className={`absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b ${glowClass}`}
+                />
+
+                {/* Decorative dot grid on right */}
+                <div
+                  className="absolute right-0 top-0 bottom-0 w-24 opacity-[0.04] pointer-events-none"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(var(--color-primary) 1.5px, transparent 1.5px)",
+                    backgroundSize: "10px 10px",
+                  }}
+                />
+
+                <ScrubIn>
+                  <Tilt className="h-full p-8 flex flex-col justify-between min-h-[220px]">
+                    <div>
+                      <p className="label-mono text-[10px] text-muted-foreground/60 tracking-wider">
+                        {n.date} · {n.readingTime}
+                      </p>
+                      <h3 className="display mt-4 text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+                        {n.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                        {n.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex justify-end">
+                      <div className="w-8 h-8 rounded-full border border-primary/20 group-hover:border-primary/50 flex items-center justify-center bg-neutral-900/60 text-primary transition-transform duration-300 group-hover:scale-110">
+                        <span className="text-sm">→</span>
+                      </div>
+                    </div>
+                  </Tilt>
+                </ScrubIn>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </>

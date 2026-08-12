@@ -1,12 +1,18 @@
+import atlasImg from "../assets/atlas.png";
+import ledgerlineImg from "../assets/ledgerline.png";
+import quietAgentsImg from "../assets/quiet_agents.png";
+import northSignalImg from "../assets/north_signal.png";
+
 export const projects = [
   {
     slug: "atlas-retrieval",
     title: "Atlas",
     year: "2026",
     role: "Lead engineer",
+    image: atlasImg,
     summary:
       "A retrieval layer that answers questions across 4M internal documents without hallucinating its way there.",
-    stack: ["TypeScript", "Postgres + pgvector", "Python", "vLLM"],
+    stack: ["Python", "FastAPI", "Postgres", "Redis"],
     metric: "4M docs · 380ms p95",
     context:
       "A logistics company had a decade of operational knowledge scattered across wikis, PDFs and Slack. Support engineers spent hours reconstructing answers that already existed somewhere.",
@@ -23,9 +29,10 @@ export const projects = [
     title: "Ledgerline",
     year: "2025",
     role: "Full-stack + infra",
+    image: ledgerlineImg,
     summary:
       "Real-time reconciliation for a payments team who were closing their books on spreadsheets.",
-    stack: ["Node", "Kafka", "Postgres", "React"],
+    stack: ["TypeScript", "Node.js", "Postgres", "Kafka"],
     metric: "12M events/day",
     context:
       "Settlement mismatches were found days late, by hand. Every unmatched cent required a human to reverse-engineer a timeline across four systems.",
@@ -42,9 +49,10 @@ export const projects = [
     title: "Quiet Agents",
     year: "2025",
     role: "AI engineer",
+    image: quietAgentsImg,
     summary:
       "An agent runtime built around the assumption that models fail — and that failure should be cheap.",
-    stack: ["Python", "LangGraph", "Redis", "OpenTelemetry"],
+    stack: ["Python", "RAG", "LangChain", "Postgres"],
     metric: "94% task completion",
     context:
       "The team's first agent worked in demos and collapsed in production: silent retries, runaway tool loops, no way to see what happened.",
@@ -61,9 +69,10 @@ export const projects = [
     title: "North Signal",
     year: "2024",
     role: "Contract",
+    image: northSignalImg,
     summary:
       "A forecasting service for a renewables operator, deployed at the edge on unreliable connectivity.",
-    stack: ["Rust", "Python", "TimescaleDB"],
+    stack: ["Python", "FastAPI", "Docker", "Cloudflare"],
     metric: "17% forecast error cut",
     context:
       "Wind farm output predictions were computed centrally and arrived too late to bid into intraday markets.",
