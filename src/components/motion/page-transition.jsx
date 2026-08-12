@@ -34,7 +34,7 @@ export function PageTransition({ children }) {
     tl.fromTo(
       c,
       { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" },
+      { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", clearProps: "transform" },
       "-=0.45",
     );
     window.scrollTo({ top: 0 });

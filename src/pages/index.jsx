@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import texture from "../assets/texture-ember.jpg";
 import heroImg from "../assets/hero.png";
-import { capabilities, notes, projects } from "../data/portfolio";
+import { notes, projects } from "../data/portfolio";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import {
   Counter,
@@ -19,25 +19,112 @@ import { HeroOrbs } from "../components/motion/hero-shapes";
 
 import {
   FaReact,
-  FaNodeJs,
   FaPython,
-  FaCode,
   FaDatabase,
-  FaBrain,
-  FaDesktop,
+  FaRobot,
+  FaChartLine,
+  FaSlidersH,
+  FaRust,
+  FaCode,
+  FaLayerGroup,
+  FaArrowLeft,
+  FaArrowRight,
+  FaNodeJs,
+  FaCss3Alt,
+  FaDocker,
 } from "react-icons/fa";
 import {
   SiTypescript,
-  SiFastapi,
   SiPostgresql,
   SiCloudflare,
+  SiRedis,
+  SiApachekafka,
+  SiReactquery,
+  SiTailwindcss,
+  SiFastapi
 } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
+
+
+// Import illustration assets
+import langImg from "../assets/north_signal.png";
+import sysImg from "../assets/ledgerline.png";
+import aiImg from "../assets/quiet_agents.png";
+import frontImg from "../assets/atlas.png";
+import backendImg from "../assets/backend_illustration.png";
+
+const skillCategories = [
+  {
+    id: "01",
+    label: "Languages",
+    description: "Core languages I use to build robust and high-performance applications.",
+    image: langImg,
+    items: [
+      { name: "TypeScript", icon: SiTypescript, color: "text-[#3178c6]" },
+      { name: "Python", icon: FaPython, color: "text-[#3776ab]" },
+      { name: "Rust", icon: FaRust, color: "text-[#dea584]" },
+      { name: "SQL", icon: FaDatabase, color: "text-primary" },
+    ]
+  },
+  {
+    id: "02",
+    label: "Systems",
+    description: "Databases, queues and infra tools that power distributed systems.",
+    image: sysImg,
+    items: [
+      { name: "Postgres", icon: SiPostgresql, color: "text-[#4169e1]" },
+      { name: "Kafka", icon: SiApachekafka, color: "text-[#ffffff]" },
+      { name: "Redis", icon: SiRedis, color: "text-[#d82c20]" },
+      { name: "Cloudflare", icon: SiCloudflare, color: "text-[#f38020]" },
+    ]
+  },
+  {
+    id: "03",
+    label: "AI",
+    description: "Building AI systems that retrieve, evaluate, reason and improve.",
+    image: aiImg,
+    items: [
+      { name: "RAG", icon: FaCode, color: "text-primary" },
+      { name: "Evals", icon: FaChartLine, color: "text-primary" },
+      { name: "Agent runtimes", icon: FaRobot, color: "text-primary" },
+      { name: "Fine-tuning", icon: FaSlidersH, color: "text-primary" },
+    ]
+  },
+  {
+    id: "04",
+    label: "Frontend",
+    description: "Building fast, accessible and beautiful interfaces.",
+    image: frontImg,
+    items: [
+      { name: "React", icon: FaReact, color: "text-[#61dafb]" },
+      { name: "TanStack", icon: SiReactquery, color: "text-[#ff4154]" },
+      { name: "Tailwind", icon: SiTailwindcss, color: "text-[#38bdf8]" },
+      { name: "Design systems", icon: FaLayerGroup, color: "text-primary" },
+    ]
+  },
+  {
+    id: "05",
+    label: "Backend",
+    description: "Designing efficient server architectures, databases and APIs.",
+    image: backendImg,
+    items: [
+      { name: "Node.js", icon: FaNodeJs, color: "text-[#68a063]" },
+      { name: "FastAPI", icon: SiFastapi, color: "text-[#009688]" },
+      { name: "Docker", icon: FaDocker, color: "text-[#2496ed]" },
+      { name: "REST/GraphQL", icon: FaCode, color: "text-primary" },
+    ]
+  }
+];
 
 export default function Index() {
   const heroRef = useRef(null);
   const listRef = useRef(null);
-  const capsRef = useRef(null);
+  
+  const skillContainerRef = useRef(null);
+  const skillScrollRef = useRef(null);
+  const skillTriggerInstance = useRef(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     document.title = "Vinod Chandra — Full-Stack Developer & AI Engineer";
@@ -99,22 +186,67 @@ export default function Index() {
     return () => ctx.revert();
   }, []);
 
-  // Capability columns rise in a staggered wave
+  // Horizontal scroll animation for Skills & Technologies using GSAP
   useEffect(() => {
-    const el = capsRef.current;
-    if (!el || prefersReducedMotion()) return;
+    const container = skillContainerRef.current;
+    const scrollSection = skillScrollRef.current;
+    if (!container || !scrollSection || prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
-      gsap.from(gsap.utils.toArray("[data-cap]", el), {
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        ease: "expo.out",
-        stagger: 0.12,
-        scrollTrigger: { trigger: el, start: "top 85%" },
+      // Calculate dynamic scroll distance to handle resizing and lazy rendering correctly
+      const getScrollAmount = () => {
+        const amount = scrollSection.scrollWidth - window.innerWidth;
+        return amount > 0 ? amount : 0;
+      };
+
+      const tl = gsap.to(scrollSection, {
+        x: () => -getScrollAmount(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: container,
+          pin: true,
+          scrub: 1,
+          start: "top top",
+          end: () => `+=${getScrollAmount() + 450}`,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const progress = self.progress;
+            setScrollProgress(progress);
+            // Calculate active index dynamically based on number of categories
+            const activeIndex = Math.min(
+              Math.floor(progress * skillCategories.length),
+              skillCategories.length - 1
+            );
+            setActiveSlide(activeIndex);
+          }
+        }
       });
-    }, el);
+
+      skillTriggerInstance.current = tl.scrollTrigger;
+    }, container);
+
     return () => ctx.revert();
   }, []);
+
+  const scrollPrev = () => {
+    if (!skillTriggerInstance.current) return;
+    const progress = Math.max(0, (activeSlide - 1) / (skillCategories.length - 1));
+    const scrollPos = skillTriggerInstance.current.start + (skillTriggerInstance.current.end - skillTriggerInstance.current.start) * progress;
+    window.scrollTo({
+      top: scrollPos,
+      behavior: "smooth"
+    });
+  };
+
+  const scrollNext = () => {
+    if (!skillTriggerInstance.current) return;
+    const progress = Math.min(1, (activeSlide + 1) / (skillCategories.length - 1));
+    const scrollPos = skillTriggerInstance.current.start + (skillTriggerInstance.current.end - skillTriggerInstance.current.start) * progress;
+    window.scrollTo({
+      top: scrollPos,
+      behavior: "smooth"
+    });
+  };
 
   return (
     <>
@@ -355,63 +487,158 @@ export default function Index() {
         </ul>
       </section>
 
-      {/* CAPABILITIES SECTION */}
-      <section className="mx-auto max-w-[86rem] px-6 py-12 md:px-10">
-        <div className="relative border border-border bg-[#0f0f0f] rounded-xl p-8 md:p-12 overflow-hidden shadow-2xl">
-          {/* Decorative Dot Grids */}
-          <div
-            className="absolute top-0 left-0 w-40 h-40 opacity-[0.06] pointer-events-none"
-            style={{
-              backgroundImage:
-                "radial-gradient(var(--color-primary) 1.5px, transparent 1.5px)",
-              backgroundSize: "10px 10px",
-            }}
-          />
-          <div
-            className="absolute bottom-0 right-0 w-40 h-40 opacity-[0.06] pointer-events-none"
-            style={{
-              backgroundImage:
-                "radial-gradient(var(--color-primary) 1.5px, transparent 1.5px)",
-              backgroundSize: "10px 10px",
-            }}
-          />
+      {/* Skills & Technologies horizontal scroll section */}
+      <section ref={skillContainerRef} className="relative z-30 w-full h-screen bg-[#070707] py-16 flex flex-col justify-between overflow-hidden">
+        {/* Decorative background gradients */}
+        <div className="absolute right-0 bottom-0 w-80 h-80 bg-primary/5 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute left-0 top-1/4 w-96 h-96 bg-primary/3 blur-3xl pointer-events-none rounded-full" />
 
-          <div
-            ref={capsRef}
-            className="relative z-10 grid gap-12 sm:grid-cols-2 md:grid-cols-4"
-          >
-            {capabilities.map((c) => {
-              // Icon mapping
-              let Icon = FaCode;
-              if (c.label === "Systems") Icon = FaDatabase;
-              else if (c.label === "AI") Icon = FaBrain;
-              else if (c.label === "Frontend") Icon = FaDesktop;
-
-              return (
-                <div
-                  key={c.label}
-                  data-cap
-                  className="flex flex-col items-start group"
+        {/* Header */}
+        <div className="w-full px-6 md:px-10 max-w-[86rem] mx-auto flex justify-between items-start relative z-20">
+          <div>
+            <p className="label-mono text-primary font-bold tracking-[0.25em] text-xs">
+              WHAT I WORK WITH
+            </p>
+            <h2 className="display mt-4 text-4xl md:text-5xl font-bold tracking-tight">
+              Skills & <span className="ember-text">Technologies</span>
+            </h2>
+            <p className="mt-4 text-sm md:text-base text-muted-foreground/80 max-w-xl">
+              A curated set of tools, frameworks, and systems that I use to build reliable, scalable and intelligent products.
+            </p>
+          </div>
+          
+          {/* Right Header: Indicators & Scroll explorer */}
+          <div className="flex flex-col items-end gap-6">
+            {/* Slide numbers */}
+            <div className="flex items-center gap-4 text-xs font-semibold label-mono">
+              {skillCategories.map((cat, idx) => (
+                <span
+                  key={cat.id}
+                  className={`transition-all duration-300 ${
+                    idx === activeSlide ? "text-primary border-b border-primary pb-0.5" : "text-muted-foreground/40"
+                  }`}
                 >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-primary/20">
-                    <Icon className="text-primary text-lg" />
+                  {cat.id}
+                </span>
+              ))}
+            </div>
+            
+            {/* Mouse scroll wheel */}
+            <div className="flex items-center gap-3">
+              <div className="w-[18px] h-[30px] rounded-full border border-primary/40 flex justify-center pt-1.5 shrink-0">
+                <span className="w-[3px] h-[6px] rounded-full bg-primary animate-bounce" />
+              </div>
+              <span className="text-[10px] label-mono text-muted-foreground/60 tracking-wider">
+                Scroll to explore
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Viewport for horizontal cards */}
+        <div className="w-full overflow-hidden my-8 md:my-12 relative flex-1 flex items-center z-10">
+          <div
+            ref={skillScrollRef}
+            className="flex gap-6 md:gap-8 px-6 md:px-10 w-fit select-none"
+          >
+            {skillCategories.map((cat, idx) => (
+              <div
+                key={cat.id}
+                className={`w-[290px] sm:w-[420px] lg:w-[480px] xl:w-[520px] h-[380px] md:h-[430px] flex-shrink-0 rounded-2xl border p-6 md:p-8 flex justify-between relative overflow-hidden transition-all duration-500 bg-[#0c0c0c]/80 backdrop-blur-sm ${
+                  idx === activeSlide
+                    ? "border-primary/50 shadow-[0_0_40px_rgba(255,107,0,0.06)]"
+                    : "border-border/30"
+                }`}
+              >
+                {/* Left inside card: text and list */}
+                <div className="flex flex-col justify-between h-full w-[55%] relative z-10">
+                  <div>
+                    <span className="label-mono text-primary text-xs font-bold block">{cat.id}</span>
+                    <h3 className="display text-2xl md:text-3xl font-bold text-foreground mt-2">{cat.label}</h3>
+                    <p className="text-xs text-muted-foreground/75 leading-relaxed mt-3">{cat.description}</p>
                   </div>
-                  <p className="label-mono text-xs text-primary/80 font-bold tracking-wider mb-4">
-                    {c.label}
-                  </p>
-                  <ul className="space-y-2.5 w-full">
-                    {c.items.map((item) => (
-                      <li
-                        key={item}
-                        className="text-base text-foreground/80 hover:text-foreground transition-colors duration-200"
-                      >
-                        {item}
-                      </li>
-                    ))}
+                  
+                  {/* Items list with colorful icons */}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 mt-6">
+                    {cat.items.map((item) => {
+                      const IconComp = item.icon;
+                      return (
+                        <li key={item.name} className="flex items-center gap-2.5 text-xs md:text-sm text-foreground/80 hover:text-foreground transition-colors">
+                          <IconComp className={`text-base ${item.color} shrink-0`} />
+                          <span className="font-medium truncate">{item.name}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
-              );
-            })}
+                
+                {/* Right inside card: 3D illustration */}
+                <div className="w-[40%] h-full flex items-center justify-center relative">
+                  {/* Orbit circle in background */}
+                  <div className="absolute inset-2 rounded-full border border-primary/5 animate-[spin_40s_linear_infinite] pointer-events-none" />
+                  
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    className={`w-full h-full object-contain filter transition-all duration-700 ${
+                      idx === activeSlide ? "brightness-110 scale-105" : "brightness-75 opacity-75"
+                    }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer info: progress track & navigation */}
+        <div className="w-full px-6 md:px-10 max-w-[86rem] mx-auto flex flex-col gap-6 relative z-20">
+          {/* Progress Timeline Track */}
+          <div className="w-full h-[2px] bg-neutral-900 relative rounded-full">
+            {/* Filled segment */}
+            <div
+              className="absolute left-0 top-0 h-full bg-primary rounded-full transition-all duration-100 ease-out"
+              style={{ width: `${scrollProgress * 100}%` }}
+            />
+            {/* Dot markers along track */}
+            {skillCategories.map((cat, idx) => (
+              <span
+                key={cat.id}
+                className={`absolute w-2 h-2 rounded-full -top-[3px] -ml-1 transition-all duration-300 ${
+                  idx / (skillCategories.length - 1) <= scrollProgress ? "bg-primary shadow-[0_0_8px_var(--color-primary)]" : "bg-neutral-800"
+                }`}
+                style={{ left: `${(idx / (skillCategories.length - 1)) * 100}%` }}
+              />
+            ))}
+          </div>
+
+          {/* Navigation row */}
+          <div className="flex items-center justify-between w-full">
+            {/* Buttons */}
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => scrollPrev()}
+                className="w-10 h-10 rounded-full border border-primary/20 hover:border-primary text-primary hover:bg-primary/5 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Previous category"
+              >
+                <FaArrowLeft className="text-xs" />
+              </button>
+              <button
+                onClick={() => scrollNext()}
+                className="w-10 h-10 rounded-full border border-primary/20 hover:border-primary text-primary hover:bg-primary/5 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Next category"
+              >
+                <FaArrowRight className="text-xs" />
+              </button>
+              
+              <span className="text-[10px] label-mono text-muted-foreground/60 tracking-wider">
+                Scroll horizontally to explore all categories
+              </span>
+            </div>
+            
+            {/* Dynamic page number indicator */}
+            <span className="text-[10px] label-mono text-muted-foreground/50">
+              0{activeSlide + 1} / 0{skillCategories.length}
+            </span>
           </div>
         </div>
       </section>
